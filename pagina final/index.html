@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inmobiliaris</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .line-clamp-3 {
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    .modal.active { display: flex; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Header -->
+  <header class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-r from-indigo-600 to-indigo-400 rounded-lg flex items-center justify-center text-white font-bold">MI</div>
+        <div>
+          <h1 class="text-xl font-semibold">Inmobiliaris</h1>
+          <p class="text-sm text-gray-500">Tu próximo hogar empieza aquí</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex gap-6 items-center">
+        <a href="#propiedades" class="hover:underline">Propiedades</a>
+        <a href="#agendar" class="hover:underline">Agendar</a>
+        <a href="#contacto" class="hover:underline">Contacto</a>
+        <a href="#sobre-mi" class="hover:underline">Sobre mí</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="mailto:tuemail@ejemplo.com" class="hidden md:inline-block px-4 py-2 border rounded-lg text-sm">mariosanchez5@gmail.com</a>
+        <a href="tel:+5215512345678" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm">Llamar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Hero -->
+    <section class="bg-white rounded-2xl overflow-hidden shadow p-6 mb-8">
+      <div class="md:flex gap-6 items-center">
+        <div class="md:flex-1">
+          <h2 class="text-3xl font-bold">Encuentra la propiedad ideal en Pachuca</h2>
+          <p class="mt-2 text-gray-600">Propiedades seleccionadas por un agente local con experiencia. Fotos, medidas y ubicación clara.</p>
+          <div class="mt-4 flex gap-2 flex-wrap">
+            <input id="searchInput" placeholder="Buscar: colonia, tipo, palabra..." class="px-4 py-2 border rounded-lg shadow-sm w-full md:w-96" />
+            <button onclick="clearFilters()" class="px-4 py-2 border rounded-lg">Limpiar</button>
+          </div>
+        </div>
+        <div class="md:w-96 mt-6 md:mt-0">
+          <div class="rounded-lg overflow-hidden bg-gray-100 p-4">
+            <h3 class="font-semibold">Filtros rápidos</h3>
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <select id="typeFilter" class="p-2 border rounded">
+                <option value="">Todo</option>
+                <option value="Casa">Casa</option>
+                <option value="Departamento">Departamento</option>
+                <option value="Terreno">Terreno</option>
+              </select>
+              <select id="statusFilter" class="p-2 border rounded">
+                <option value="">Todo</option>
+                <option value="En venta">En venta</option>
+                <option value="En renta">En renta</option>
+              </select>
+            </div>
+            <div class="mt-3">
+              <label class="text-sm text-gray-600">Precio máximo (MXN)</label>
+              <input id="maxPrice" type="number" class="w-full mt-1 p-2 border rounded" placeholder="0 para no aplicar" />
+            </div>
+            <div class="mt-3">
+              <button onclick="renderProperties()" class="w-full px-4 py-2 bg-indigo-600 text-white rounded-lg">Ver propiedades</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Properties -->
+    <section id="propiedades" class="mb-8">
+      <h3 class="text-2xl font-semibold mb-4">Propiedades</h3>
+      <div id="propertiesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Video debajo de propiedades -->
+    <section id="video-propiedades" class="mb-8">
+      <h3 class="text-2xl font-semibold mb-4">Conoce más</h3>
+      <div class="w-full aspect-w-16 aspect-h-9 rounded-2xl overflow-hidden shadow">
+        <iframe 
+          class="w-full h-full"
+          src="https://youtu.be/RRsnZfCBXXs?si=ek_F0Ch7d4Xm1JF_" 
+          title="Video de presentación" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Carrusel de fotos -->
+    <section id="carrusel-fotos" class="mb-8">
+      <h3 class="text-2xl font-semibold mb-4">Galería de fotos</h3>
+      <div class="relative w-full h-80 overflow-hidden rounded-2xl shadow">
+        <!-- Slides -->
+        <div id="carousel" class="flex transition-transform duration-500">
+          <img src="casota.jpg" class="w-full h-80 object-cover flex-shrink-0" alt="Foto 1">
+          <img src="depa.jpg" class="w-full h-80 object-cover flex-shrink-0" alt="Foto 2">
+          <img src="terreno.jpg" class="w-full h-80 object-cover flex-shrink-0" alt="Foto 3">
+        </div>
+        <!-- Botones -->
+        <button onclick="prevSlide()" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white p-2 rounded-full shadow">◀</button>
+        <button onclick="nextSlide()" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white p-2 rounded-full shadow">▶</button>
+      </div>
+    </section>
+
+    <!-- Map + Agendar -->
+    <section class="grid md:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white rounded-2xl p-4 shadow" id="mapa">
+        <h3 class="font-semibold mb-2">Ubicación (ejemplo)</h3>
+        <div class="w-full h-72 rounded overflow-hidden">
+          <iframe title="mapa" src="https://www.google.com/maps?q=Colonia+Morelos+Pachuca&output=embed" class="w-full h-full border-0"></iframe>
+        </div>
+      </div>
+      <div id="agendar" class="bg-white rounded-2xl p-4 shadow">
+        <h3 class="font-semibold mb-2">Agendar una cita</h3>
+        <div class="w-full h-72 rounded overflow-hidden">
+          <iframe title="calendly" src="https://calendly.com/embed/your-calendly-id" class="w-full h-full border-0"></iframe>
+        </div>
+        <div class="mt-3">
+          <p class="text-sm">También puedes agendar vía WhatsApp o llamada:</p>
+          <div class="mt-2 flex gap-2">
+            <a href="tel:+5215512345678" class="px-3 py-2 border rounded">Llamar</a>
+            <a href="https://wa.me/5215512345678" target="_blank" class="px-3 py-2 bg-green-600 text-white rounded">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre mí -->
+    <section id="sobre-mi" class="bg-white rounded-2xl p-6 shadow mb-8">
+      <div class="md:flex gap-6 items-center">
+        <div class="md:w-1/3">
+          <img src="Chad.jpg" alt="Agente" class="rounded-lg w-full object-cover" />
+        </div>
+        <div class="md:flex-1">
+          <h3 class="text-2xl font-semibold">Sobre mí</h3>
+          <p class="mt-2 text-gray-600">Soy Mario, agente inmobiliario independiente con años de experiencia ayudando a familias a encontrar su hogar ideal en Pachuca. Trabajo con transparencia y trato personalizado.</p>
+          <div id="contacto" class="mt-4">
+            <h4 class="font-semibold">Contacto</h4>
+            <p class="text-sm text-gray-600">Tel: <a href="tel:+5215512345678" class="text-indigo-600">+52 771 239 85 81</a> · Email: <a href="mailto:tuemail@ejemplo.com" class="text-indigo-600">mariosanchez5@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 text-sm text-gray-600">
+      © <span id="year"></span> Inmobiliaris
+    </footer>
+  </main>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/5215512345678" target="_blank" class="fixed bottom-6 right-6 bg-green-600 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-lg">💬</a>
+
+  <!-- Property Modal -->
+  <div id="propertyModal" class="modal">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-lg">
+      <div class="flex items-center justify-between p-4 border-b">
+        <h4 id="modalTitle" class="text-xl font-semibold"></h4>
+        <button onclick="closeModal()" class="px-3 py-2 border rounded">Cerrar</button>
+      </div>
+      <div class="p-4">
+        <img id="modalImage" class="w-full h-64 object-cover rounded" />
+        <p id="modalDesc" class="mt-3 text-gray-700"></p>
+        <p id="modalPrice" class="mt-2 font-bold text-indigo-600"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const properties = [
+      { id:1, title:"Casa amplia en Colonia Morelos", price:1850000, beds:3, baths:2, area:120, address:"Col. Morelos, Pachuca", status:"En venta", type:"Casa", desc:"Casa equipada, a 5 minutos de transporte público.", img:"casota.jpg" },
+      { id:2, title:"Departamento céntrico (amueblado)", price:8500, beds:2, baths:1, area:65, address:"Centro, Pachuca", status:"En renta", type:"Departamento", desc:"Departamento ideal para estudiantes o parejas.", img:"depa.jpg" },
+      { id:3, title:"Terreno comercial - alto flujo", price:3200000, beds:0, baths:0, area:300, address:"Av. Principal, Pachuca", status:"En venta", type:"Terreno", desc:"Terreno ideal para local comercial.", img:"terreno.jpg" }
+    ];
+
+    function formatMoney(n){ return new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(n); }
+
+    function renderProperties(){
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const type = document.getElementById('typeFilter').value;
+      const status = document.getElementById('statusFilter').value;
+      const maxPrice = Number(document.getElementById('maxPrice').value);
+      const grid = document.getElementById('propertiesGrid');
+      grid.innerHTML = '';
+      properties.filter(p=>{
+        if(type && p.type!==type) return false;
+        if(status && p.status!==status) return false;
+        if(maxPrice && p.price>maxPrice) return false;
+        if(q && !(p.title.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.address.toLowerCase().includes(q))) return false;
+        return true;
+      }).forEach(p=>{
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl shadow overflow-hidden';
+        card.innerHTML = `
+          <img src="${p.img}" class="w-full h-48 object-cover" />
+          <div class="p-4">
+            <h4 class="font-semibold text-lg">${p.title}</h4>
+            <p class="text-indigo-600 font-bold">${formatMoney(p.price)}</p>
+            <p class="text-sm text-gray-500">${p.beds} hab · ${p.baths} baños · ${p.area} m²</p>
+            <p class="text-sm text-gray-600 mt-2 line-clamp-3">${p.desc}</p>
+            <div class="mt-3 flex gap-2">
+              <button onclick="openModal(${p.id})" class="px-3 py-2 border rounded">Ver ficha</button>
+              <a href="https://wa.me/5215512345678?text=Hola,%20quiero%20info%20de%20${encodeURIComponent(p.title)}" target="_blank" class="px-3 py-2 bg-green-600 text-white rounded">WhatsApp</a>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(id){
+      const p = properties.find(x=>x.id===id);
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalImage').src = p.img;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalPrice').textContent = formatMoney(p.price);
+      document.getElementById('propertyModal').classList.add('active');
+    }
+
+    function closeModal(){
+      document.getElementById('propertyModal').classList.remove('active');
+    }
+
+    function clearFilters(){
+      document.getElementById('searchInput').value = '';
+      document.getElementById('typeFilter').value = '';
+      document.getElementById('statusFilter').value = '';
+      document.getElementById('maxPrice').value = '';
+      renderProperties();
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProperties();
+
+    // Carrusel
+    let currentSlide = 0;
+    const carousel = document.getElementById('carousel');
+    const slides = carousel.children;
+    function showSlide(index) {
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+      currentSlide = index;
+      carousel.style.transform = `translateX(-${100 * currentSlide}%)`;
+    }
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+  </script>
+</body>
+</html>
+
